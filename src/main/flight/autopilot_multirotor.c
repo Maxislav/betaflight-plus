@@ -34,6 +34,7 @@
 #include "fc/runtime_config.h"
 
 #include "flight/imu.h"
+#include "flight/mixer.h"
 #include "flight/position.h"
 #include "flight/position_estimator.h"
 #include "rx/rx.h"
@@ -265,37 +266,38 @@ void autopilotInit(void)
     positionNavInit();
 }
 
+// Actual throttle the mixer is outputting right now (after throttle boost / limit etc.),
+// converted back to the PWM scale used by altitudeControl(). Inverse of the throttleOut mapping there.
+static float currentMixerThrottlePwm(void)
+{
+    const float low = (float)MAX(rxConfig()->mincheck, PWM_RANGE_MIN);
+    const float pwm = low + mixerGetThrottle() * (PWM_RANGE_MAX - low);
+    return constrainf(pwm, (float)AP_HOVER_THROTTLE_CAPTURE_MIN, (float)AP_HOVER_THROTTLE_CAPTURE_MAX);
+}
+
 void resetAltitudeControl(void)
 {
     altitudeI = 0.0f;
     throttleOut = 0.0f;
-        // TODO my
-    capturedHoverThrottle = constrainf(
-        rcCommand[THROTTLE],
-        autopilotConfig()->hoverThrottle - 80, // allow some room for descent without the throttle correction pushing it up
-        autopilotConfig()->hoverThrottle + 80  // allow some room for climb without the throttle correction pushing it down
-    );
+    capturedHoverThrottle = currentMixerThrottlePwm();
 }
 
 uint16_t autopilotGetEffectiveHoverThrottlePwm(void)
 {
+    // captured value always wins; config hoverThrottle is only a fallback when nothing was captured
+    if (altHoldCapturedHoverPwm != 0) {
+        return altHoldCapturedHoverPwm;
+    }
     const uint16_t cfgHover = autopilotConfig()->hoverThrottle;
     if (cfgHover != 0) {
         return cfgHover;
-    }
-    if (altHoldCapturedHoverPwm != 0) {
-        return altHoldCapturedHoverPwm;
     }
     return AP_HOVER_THROTTLE_DEFAULT;
 }
 
 void autopilotCaptureHoverThrottleForAltHold(void)
 {
-    if (autopilotConfig()->hoverThrottle != 0) {
-        altHoldCapturedHoverPwm = 0;
-        return;
-    }
-    altHoldCapturedHoverPwm = (uint16_t)lrintf(constrainf(rcCommand[THROTTLE], (float)AP_HOVER_THROTTLE_CAPTURE_MIN, (float)AP_HOVER_THROTTLE_CAPTURE_MAX));
+    altHoldCapturedHoverPwm = (uint16_t)lrintf(currentMixerThrottlePwm());
 }
 
 void autopilotClearAltHoldHoverThrottle(void)

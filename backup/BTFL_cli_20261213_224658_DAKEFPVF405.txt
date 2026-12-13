@@ -1,0 +1,170 @@
+# 
+# diff all
+
+# version
+# Betaflight / STM32F405 (F405) 2026.6.3 Oct 24 2026 / 09:52:44 (norevision) MSP API: 1.48
+# config rev: 3a406c5
+
+# start the command batch
+batch start
+
+# reset configuration to default settings
+defaults nosave
+
+board_name DAKEFPVF405
+manufacturer_id DAKE
+mcu_id 001a00273435470336313234
+signature 
+
+# feature
+feature -AIRMODE
+feature TELEMETRY
+feature LED_STRIP
+feature OSD
+
+# serial
+serial UART1 64 115200 57600 0 115200
+serial UART2 131073 115200 57600 0 115200
+
+# beeper
+beeper -ARMING_GPS_FIX
+beeper -ARMING_GPS_NO_FIX
+beeper -BAT_LOW
+beeper -GPS_STATUS
+beeper -CAM_CONNECTION_OPEN
+beeper -CAM_CONNECTION_CLOSE
+
+# beacon
+beacon RX_SET
+
+# aux
+aux 0 0 0 1600 2100 0 0
+aux 1 1 2 1600 2100 0 0
+aux 2 3 3 1300 2100 0 0
+aux 3 27 1 1650 2100 0 0
+aux 4 58 3 1650 2100 0 0
+aux 5 59 6 1500 2100 0 0
+aux 6 13 4 1600 2100 0 0
+aux 7 26 5 1600 2100 0 0
+aux 8 28 2 1300 2100 0 0
+
+# rxfail
+rxfail 3 s 1350
+rxfail 6 s 1500
+rxfail 7 h
+
+# master
+set gyro_lpf1_static_hz = 212
+set gyro_lpf2_static_hz = 425
+set dyn_notch_count = 1
+set dyn_notch_q = 500
+set gyro_lpf1_dyn_min_hz = 212
+set gyro_lpf1_dyn_max_hz = 425
+set acc_calibration = 74,-76,-21,1
+set rc_smoothing_auto_factor = 45
+set blackbox_device = NONE
+set dshot_bidir = ON
+set motor_pwm_protocol = DSHOT300
+set failsafe_landing_time = 20
+set failsafe_throttle = 1300
+set failsafe_switch_mode = STAGE2
+set failsafe_procedure = AUTO-LAND
+set align_board_pitch = 10
+set yaw_motors_reversed = ON
+set small_angle = 180
+set pid_process_denom = 2
+set simplified_gyro_filter_multiplier = 85
+set osd_warn_bitmask = 140285
+set osd_alt_alarm = 99
+set osd_tim1 = 6656
+set osd_vbat_pos = 3525
+set osd_rssi_pos = 3140
+set osd_rssi_dbm_pos = 3108
+set osd_tim_1_pos = 3589
+set osd_tim_2_pos = 3621
+set osd_flymode_pos = 2092
+set osd_g_force_pos = 2379
+set osd_throttle_pos = 2506
+set osd_crosshairs_pos = 2393
+set osd_ah_sbar_pos = 2394
+set osd_ah_pos = 217
+set osd_mah_drawn_pos = 517
+set osd_compass_bar_pos = 2133
+set osd_altitude_pos = 3332
+set osd_power_pos = 2569
+set osd_warnings_pos = 14837
+set osd_pit_ang_pos = 2315
+set osd_nvario_pos = 3396
+set osd_stick_overlay_left_pos = 2497
+set osd_stick_overlay_right_pos = 3533
+set osd_stat_bitmask = 1621249006
+set manual_authority = 100
+set ap_cruise_angle = 0
+
+profile 0
+
+# profile 0
+set acc_limit_yaw = 30
+set acc_limit = 50
+set iterm_relax_cutoff = 5
+set i_pitch = 63
+set d_pitch = 45
+set f_pitch = 72
+set i_roll = 60
+set d_roll = 40
+set f_roll = 72
+set i_yaw = 60
+set f_yaw = 72
+set d_max_roll = 60
+set d_max_pitch = 70
+set d_max_gain = 37
+set d_max_advance = 20
+set feedforward_transition = 30
+set feedforward_smooth_factor = 75
+set simplified_pids_mode = OFF
+set simplified_i_gain = 75
+set simplified_d_gain = 135
+set simplified_d_max_gain = 150
+set simplified_feedforward_gain = 70
+
+profile 1
+
+profile 2
+
+profile 3
+
+# restore original profile selection
+profile 0
+
+rateprofile 0
+
+# rateprofile 0
+set roll_srate = 45
+set pitch_srate = 45
+set yaw_srate = 40
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+battery_profile 0
+
+# battery_profile 0
+set vbat_min_cell_voltage = 280
+set vbat_warning_cell_voltage = 315
+
+battery_profile 1
+
+battery_profile 2
+
+# restore original rateprofile selection
+rateprofile 0
+
+# restore original battery_profile selection
+battery_profile 0
+
+# save configuration
+save
+# 

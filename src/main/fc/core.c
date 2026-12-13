@@ -1169,7 +1169,7 @@ void processRxModes(timeUs_t currentTimeUs)
         && !FLIGHT_MODE(GPS_RESCUE_MODE)
         // and either the alt_hold switch is activated, or are in failsafe landing mode,
         // or an autopilot mission needs altitude control, or a switch-rescue fallback descent
-        && (IS_RC_MODE_ACTIVE(BOXALTHOLD) || failsafeIsActive() || FLIGHT_MODE(AUTOPILOT_MODE) || flightPlanNavIsRescueDescentActive())
+        && (IS_RC_MODE_ACTIVE(BOXALTHOLD) || IS_RC_MODE_ACTIVE(BOXCRUISE) || failsafeIsActive() || FLIGHT_MODE(AUTOPILOT_MODE) || flightPlanNavIsRescueDescentActive())
         // and we have Acc for self-levelling
         && sensors(SENSOR_ACC)
         // and we have altitude data
@@ -1181,6 +1181,13 @@ void processRxModes(timeUs_t currentTimeUs)
         }
     } else {
         DISABLE_FLIGHT_MODE(ALT_HOLD_MODE);
+    }
+
+    // CRUISE is Altitude Hold plus a forward pitch offset (cruiseAngle, applied in pid.c)
+    if (IS_RC_MODE_ACTIVE(BOXCRUISE) && FLIGHT_MODE(ALT_HOLD_MODE)) {
+        ENABLE_FLIGHT_MODE(CRUISE_MODE);
+    } else {
+        DISABLE_FLIGHT_MODE(CRUISE_MODE);
     }
 #endif
 
